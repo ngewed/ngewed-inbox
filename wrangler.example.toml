@@ -1,0 +1,30 @@
+# Salin file ini menjadi wrangler.toml lalu ganti semua nilai bertanda GANTI.
+#   cp wrangler.example.toml wrangler.toml
+# wrangler.toml sengaja di-.gitignore supaya ID database & domain kamu tidak ikut ter-push.
+
+name = "gebang-inbox"            # GANTI kalau mau: nama Worker di dashboard Cloudflare
+main = "src/worker.js"
+compatibility_date = "2026-11-27"
+
+workers_dev = true               # alamat cadangan *.workers.dev (boleh false kalau pakai custom domain)
+preview_urls = false
+
+# Opsional: buka inbox di subdomain sendiri. Hapus tanda # di baris bawah lalu ganti domainnya.
+# routes = [{ pattern = "mail.domainkamu.com", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[vars]
+RETENTION_DAYS = "30"                     # email lebih tua dari ini dihapus otomatis tiap hari
+MAIL_DOMAIN = "example.com"               # GANTI: domain yang menerima email, tanpa @
+MAIN_ADDRESS = "utama@example.com"        # GANTI: alamat utama kamu di domain itu
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gebang-inbox-db"
+database_id = "00000000-0000-0000-0000-000000000000"   # GANTI: hasil `npx wrangler d1 create gebang-inbox-db`
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 20 * * *"]          # 03:17 WIB: bersihkan email lama

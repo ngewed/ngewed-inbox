@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars*
+live/
+
+# Konfigurasi & catatan pribadi produksi: jangan pernah di-push
+wrangler.toml
+PLAN.md
+.claude/
+.DS_Store
+*.log

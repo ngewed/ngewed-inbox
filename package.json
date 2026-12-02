@@ -1,0 +1,25 @@
+{
+  "name": "inbox-gebang",
+  "version": "1.0.0",
+  "description": "Inbox email pribadi untuk domain sendiri, jalan gratis di Cloudflare Workers + D1 + Email Routing.",
+  "main": "src/worker.js",
+  "scripts": {
+    "test": "vitest run",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply gebang-inbox-db --remote"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "email-routing",
+    "d1",
+    "inbox"
+  ],
+  "author": "Gebang Studio",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.1",
+    "wrangler": "^4.169.1"
+  },
+  "private": true
+}
