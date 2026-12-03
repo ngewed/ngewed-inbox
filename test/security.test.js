@@ -178,70 +178,11 @@ describe("CSRF / Origin", () => {
   });
 });
 
-describe("ganti password", () => {
-  const change = (cookie, body, ip = freshIp()) => req("/api/password", { method: "POST", body, cookie, ip });
-  it("validasi: kosong, pendek, konfirmasi beda, sama dengan lama → 400 tanpa menyentuh limiter", async () => {
+describe("ganti password sudah dihapus", () => {
+  it("POST /api/password → 404 walau sudah login", async () => {
     const cookie = await loggedIn();
-    const ip = freshIp();
-    for (const body of [
-      {},
-      { current: PW, next: "pendek", confirm: "pendek" },
-      { current: PW, next: "password-baru-panjang", confirm: "password-baru-panjanx" },
-      { current: PW, next: PW, confirm: PW },
-      { current: PW, next: "x".repeat(257), confirm: "x".repeat(257) }
-    ]) expect((await change(cookie, body, ip)).status).toBe(400);
-    expect(await env.DB.prepare("SELECT COUNT(*) c FROM ratelimit").first()).toEqual({ c: 0 });
-  });
-  it("password saat ini salah → 401 dan dihitung limiter; ke-6 → 429", async () => {
-    const cookie = await loggedIn();
-    const ip = freshIp();
-    const bad = { current: "tebakan", next: "password-baru-panjang", confirm: "password-baru-panjang" };
-    for (let i = 0; i < 5; i++) {
-      const r = await change(cookie, bad, ip);
-      expect(r.status).toBe(401);
-      expect((await r.json()).error).toBe("Password saat ini salah.");
-    }
-    expect((await change(cookie, { ...bad, current: PW }, ip)).status).toBe(429);
-  });
-  it("sukses: hash PBKDF2 tersimpan, sesi lain mati, perangkat ini tetap masuk, password lama tak berlaku", async () => {
-    const other = await loggedIn();
-    const mine = await loggedIn();
-    const NEW = "kalimat panjang baru 2026";
-    const res = await change(mine, { current: PW, next: NEW, confirm: NEW });
-    expect(res.status).toBe(200);
-    const fresh = cookieOf(res);
-    const s = Object.fromEntries((await env.DB.prepare("SELECT key, value FROM settings").all()).results.map((r) => [r.key, r.value]));
-    expect(s.pw_hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(s.pw_salt).toMatch(/^[0-9a-f]{32}$/);
-    expect(s.pw_iter).toBe("30000");
-    expect(JSON.stringify(s)).not.toContain(NEW);
-    expect((await req("/api/emails", { cookie: other })).status).toBe(401);
-    expect((await req("/api/emails", { cookie: mine })).status).toBe(401);
-    expect((await req("/api/emails", { cookie: fresh })).status).toBe(200);
-    expect((await login(PW)).status).toBe(401);
-    expect((await login(NEW)).status).toBe(200);
-  });
-  it("bisa diganti dua kali berturut-turut", async () => {
-    let cookie = await loggedIn();
-    const A = "password-kedua-aman", B = "password-ketiga-aman";
-    let r = await change(cookie, { current: PW, next: A, confirm: A });
-    expect(r.status).toBe(200);
-    cookie = cookieOf(r);
-    r = await change(cookie, { current: A, next: B, confirm: B });
-    expect(r.status).toBe(200);
-    expect((await login(A)).status).toBe(401);
-    expect((await login(B)).status).toBe(200);
-  });
-  it("tidak bisa lewat API key", async () => {
-    const res = await req("/api/password", { method: "POST", body: { current: PW, next: "password-baru-panjang", confirm: "password-baru-panjang" }, headers: { Authorization: `Bearer ${KEY}` } });
-    expect(res.status).toBe(403);
-  });
-  it("pemulihan: hapus hash di D1 → password awal (secret) berlaku lagi", async () => {
-    const cookie = await loggedIn();
-    const NEW = "password-baru-panjang";
-    await change(cookie, { current: PW, next: NEW, confirm: NEW });
-    await env.DB.prepare("DELETE FROM settings WHERE key IN ('pw_hash','pw_salt','pw_iter')").run();
-    expect((await login(PW)).status).toBe(200);
+    const res = await req("/api/password", { method: "POST", body: { current: PW, next: "password-baru-panjang", confirm: "password-baru-panjang" }, cookie });
+    expect(res.status).toBe(404);
   });
 });
 

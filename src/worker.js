@@ -162,7 +162,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .settings .toggle { margin-top: 16px; min-height: 36px; font-size: 13px; }
 .settings .btn { margin-top: 18px; min-height: 42px; }
 .field-hint { font-size: 12px; color: var(--muted); }
-#pwMsg { margin-top: 14px; font-size: 14px; }
 .ok { color: var(--accent); }
 input[aria-invalid="true"] { border-color: var(--danger); }
 .addr-zone { max-width: 560px; }
@@ -589,11 +588,6 @@ function showInbox() {
   loadAddresses(); loadEmails(true); poll(); startAutoRefresh();
 }
 
-function pwField(id, label, autocomplete, hint) {
-  return '<label for="' + id + '">' + label + '</label>'
-    + '<input id="' + id + '" type="password" autocomplete="' + autocomplete + '" required' + (hint ? ' aria-describedby="' + id + 'Hint"' : '') + '>'
-    + (hint ? '<p class="field-hint" id="' + id + 'Hint">' + hint + '</p>' : '');
-}
 function openSettings() {
   state.selectedId = null;
   markActive();
@@ -612,49 +606,10 @@ function openSettings() {
     + '<p id="addrMsg" class="hidden" role="status" aria-live="polite"></p>'
     + '<ul id="addrList" class="addr-list" aria-label="Alamat terdaftar"><li class="muted">Memuat...</li></ul>'
     + '<div id="unlistedBox"></div></section>'
-    + '<form id="pwForm" novalidate aria-labelledby="pwTitle"><h3 id="pwTitle">Ganti password</h3>'
-    + '<p class="muted">Setelah diganti, perangkat lain otomatis keluar. Perangkat ini tetap masuk.</p>'
-    + pwField("pwCurrent", "Password saat ini", "current-password")
-    + pwField("pwNext", "Password baru", "new-password", "Minimal 12 karakter. Kalimat panjang lebih kuat dan lebih mudah diingat.")
-    + pwField("pwConfirm", "Konfirmasi password baru", "new-password")
-    + '<label class="toggle"><input type="checkbox" id="pwShow"> Tampilkan password</label>'
-    + '<p id="pwMsg" class="hidden" role="status" aria-live="polite"></p>'
-    + '<button type="submit" class="btn primary">Simpan password baru</button></form>'
     + '<section class="danger-zone" aria-labelledby="allTitle"><h3 id="allTitle">Keluar dari semua perangkat</h3>'
     + '<p class="muted">Termasuk perangkat ini. Pakai kalau kamu lupa keluar di HP atau komputer lain.</p>'
     + '<button type="button" id="logoutAllBtn" class="btn danger">Keluar dari semua perangkat</button></section></article>';
   setupAllowlist();
-  var form = document.getElementById("pwForm");
-  var msg = document.getElementById("pwMsg");
-  var fields = ["pwCurrent", "pwNext", "pwConfirm"].map(function (id) { return document.getElementById(id); });
-  function say(text, isError, field) {
-    msg.textContent = text;
-    msg.className = isError ? "error" : "ok";
-    fields.forEach(function (f) { f.removeAttribute("aria-invalid"); });
-    if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
-  }
-  document.getElementById("pwShow").addEventListener("change", function () {
-    var t = this.checked ? "text" : "password";
-    fields.forEach(function (f) { f.type = t; });
-  });
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var cur = fields[0].value, next = fields[1].value, conf = fields[2].value;
-    if (!cur) return say("Isi password saat ini.", true, fields[0]);
-    if (Array.from(next).length < 12) return say("Password baru minimal 12 karakter.", true, fields[1]);
-    if (next !== conf) return say("Konfirmasi password baru tidak sama.", true, fields[2]);
-    if (next === cur) return say("Password baru harus berbeda dari password saat ini.", true, fields[1]);
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = "Menyimpan...";
-    api("/api/password", { method: "POST", body: { current: cur, next: next, confirm: conf } }).then(function () {
-      form.reset();
-      fields.forEach(function (f) { f.type = "password"; });
-      say("Password sudah diganti. Perangkat lain sudah dikeluarkan.", false);
-    }).catch(function (e) {
-      if (e.status === 401 && e.message === "Belum login.") { showLogin(); return; }
-      say(e.message, true, e.status === 401 ? fields[0] : null);
-    }).then(function () { btn.disabled = false; btn.textContent = "Simpan password baru"; });
-  });
   var allBtn = document.getElementById("logoutAllBtn"), allTimer = null;
   allBtn.addEventListener("click", function () {
     if (!allTimer) {
@@ -6398,7 +6353,6 @@ async function storeEmail(env, message) {
 var SESSION_COOKIE = "__Host-gebang_inbox";
 var SESSION_DAYS = 14;
 var PBKDF2_ITER = 30000; // measured to fit the 10 ms CPU limit of the Workers Free plan
-var PW_MIN = 12;
 var PW_MAX = 256;
 // Brute-force limits. While locked, nothing is written, so an attacker cannot burn the D1 write quota.
 var RL_IP_MAX = 5;
@@ -6683,38 +6637,6 @@ async function handleLogin(request, env) {
   const token = await createSessionToken(await sessionState(env));
   return json({ ok: true }, 200, { "Set-Cookie": sessionCookieHeader(token) });
 }
-async function handleChangePassword(request, env) {
-  const body = await readJson(request);
-  if (!body) return errorJson("Body harus JSON.", 400);
-  const { current, next, confirm } = body;
-  if (typeof current !== "string" || typeof next !== "string" || typeof confirm !== "string") {
-    return errorJson("Isi semua kolom.", 400);
-  }
-  const len = [...next].length;
-  if (len < PW_MIN) return errorJson(`Password baru minimal ${PW_MIN} karakter.`, 400);
-  if (len > PW_MAX) return errorJson(`Password baru maksimal ${PW_MAX} karakter.`, 400);
-  if (next !== confirm) return errorJson("Konfirmasi password baru tidak sama.", 400);
-  if (next === current) return errorJson("Password baru harus berbeda dari password saat ini.", 400);
-  const keys = loginKeys(request);
-  const wait = await lockedFor(env, keys);
-  if (wait) return tooMany(wait);
-  if (!await verifyPassword(env, current)) {
-    await recordFailure(env, keys);
-    return errorJson("Password saat ini salah.", 401);
-  }
-  const salt = randomHex(16);
-  const hash = await pbkdf2Hex(next, salt, PBKDF2_ITER);
-  const upsert = "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value";
-  await env.DB.batch([
-    env.DB.prepare(upsert).bind("pw_hash", hash),
-    env.DB.prepare(upsert).bind("pw_salt", salt),
-    env.DB.prepare(upsert).bind("pw_iter", String(PBKDF2_ITER))
-  ]);
-  // Every other device is signed out; this device gets a fresh cookie.
-  await bumpSessionVersion(env);
-  const token = await createSessionToken(await sessionState(env));
-  return json({ ok: true }, 200, { "Set-Cookie": sessionCookieHeader(token) });
-}
 async function listEmails(url, env) {
   const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit") || "50") || 50));
   const offset = Math.max(0, Number(url.searchParams.get("offset") || "0") || 0);
@@ -6851,10 +6773,6 @@ var index_default = {
     if (!path.startsWith("/api/")) return errorJson("Tidak ditemukan.", 404);
     const blocked = await authenticate(request, env);
     if (blocked) return blocked;
-    if (request.method === "POST" && path === "/api/password") {
-      if (getApiKey(request)) return errorJson("Ganti password hanya lewat sesi login.", 403);
-      return handleChangePassword(request, env);
-    }
     if (request.method === "POST" && path === "/api/logout-all") {
       await bumpSessionVersion(env);
       return json({ ok: true }, 200, { "Set-Cookie": clearSessionCookieHeader() });
