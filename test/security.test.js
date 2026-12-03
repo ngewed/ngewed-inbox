@@ -186,14 +186,11 @@ describe("ganti password sudah dihapus", () => {
   });
 });
 
-describe("keluar dari semua perangkat", () => {
-  it("semua cookie lama mati", async () => {
-    const a = await loggedIn();
-    const b = await loggedIn();
-    expect((await req("/api/logout-all", { method: "POST", body: {}, cookie: a })).status).toBe(200);
-    expect((await req("/api/emails", { cookie: a })).status).toBe(401);
-    expect((await req("/api/emails", { cookie: b })).status).toBe(401);
-    expect((await login(PW)).status).toBe(200);
+describe("keluar dari semua perangkat sudah dihapus", () => {
+  it("POST /api/logout-all → 404 walau sudah login", async () => {
+    const cookie = await loggedIn();
+    const res = await req("/api/logout-all", { method: "POST", body: {}, cookie });
+    expect(res.status).toBe(404);
   });
 });
 
@@ -368,20 +365,3 @@ describe("alamat penerima (allowlist)", () => {
   });
 });
 
-describe("tombol Acak", () => {
-  it("nama acak selalu lolos validasi server dan cukup beragam", async () => {
-    const html = await (await SELF.fetch(BASE + "/")).text();
-    expect(html).toContain('id="addrRandom"');
-    const src = html.match(/function randomLocal\(\) \{[\s\S]*?\n\}/)[0];
-    const randomLocal = new Function(src + "; return randomLocal;")();
-    const cookie = await loggedIn();
-    const seen = new Set();
-    for (let i = 0; i < 300; i++) {
-      const name = randomLocal();
-      expect(name).toMatch(/^[a-km-np-z][a-km-np-z2-9]{9}$/);
-      seen.add(name);
-    }
-    expect(seen.size).toBe(300);
-    for (const name of [...seen].slice(0, 5)) expect((await req("/api/allowlist", { method: "POST", body: { local: name }, cookie })).status).toBe(200);
-  });
-});

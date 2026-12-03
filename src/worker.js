@@ -15,7 +15,7 @@ function inboxHtml() {
 })();
 <\/script>
 <title>Ngewed Inbox</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M8 11h16v11H8zM8 11l8 6.5 8-6.5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2316233F'/%3E%3Cpath d='M12,24 C12,13 17,7 24,7 C31,7 36,13 36,24 Z' fill='%23FFD54F'/%3E%3Cpath d='M12,20 L36,20 L36,24 L12,24 Z' fill='%23D32F2F'/%3E%3Cpath d='M4,28 C4,24 12,22 24,22 C36,22 44,24 44,28 C44,32 36,34 24,34 C12,34 4,32 4,28 Z' fill='%23FFD54F'/%3E%3Cpath d='M4,28 C4,32 12,34 24,34 C36,34 44,32 44,28 C44,30 36,35 24,35 C12,35 4,30 4,28 Z' fill='%23E6A817'/%3E%3C/svg%3E">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 :root {
@@ -46,7 +46,6 @@ function inboxHtml() {
   --accent-line: rgba(37, 99, 235, .3); --ring: rgba(37, 99, 235, .35);
   --danger: #b42318; --danger-bg: #b42318;
 }
-.logo rect { fill: var(--accent-bg); }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.5; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
 .hidden { display: none !important; }
@@ -155,30 +154,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 13px; }
 .meta dt { color: var(--muted); }
 .meta dd { margin: 0; overflow-wrap: anywhere; }
-.settings form, .danger-zone { max-width: 420px; }
-.settings h3 { margin: 28px 0 4px; font-size: 16px; }
-.settings p { margin: 4px 0 0; }
-.settings label:not(.toggle) { display: block; margin: 18px 0 6px; font-size: 13px; color: var(--muted); }
-.settings .toggle { margin-top: 16px; min-height: 36px; font-size: 13px; }
 .settings .btn { margin-top: 18px; min-height: 42px; }
-.field-hint { font-size: 12px; color: var(--muted); }
-.ok { color: var(--accent); }
-input[aria-invalid="true"] { border-color: var(--danger); }
-.addr-zone { max-width: 560px; }
-.addr-zone h4 { margin: 24px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
-.addr-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.addr-input { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 8px; }
-.addr-input input { flex: 1; min-width: 0; }
-.settings form.addr-add { max-width: none; }
-.addr-input .suffix { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
-.settings .addr-add .btn, .settings .addr-list .btn { margin-top: 0; }
-.addr-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.addr-list li { display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--line); font-size: 14px; }
-.addr-list .addr { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; }
-.addr-list .tag, .addr-list .count { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.btn.small { min-height: 30px; padding: 0 12px; font-size: 12px; }
-#addrMsg { margin-top: 10px; font-size: 14px; }
-.danger-zone { margin-top: 40px; padding-top: 4px; border-top: 1px solid var(--line); }
 .note { margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--panel); font-size: 13px; color: var(--muted); }
 .code-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin: 24px 0 0; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-line); }
 .code-label { display: block; font-size: 12px; color: var(--muted); }
@@ -227,7 +203,7 @@ pre.body { margin: 16px 0 0; max-width: 72ch; white-space: pre-wrap; overflow-wr
 <div id="loginView" class="gate hidden">
   <button type="button" class="btn icon theme-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   <form id="loginForm" class="gate-card" aria-labelledby="loginTitle">
-    <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b6462a"/><path d="M8 11h16v11H8zM8 11l8 6.5 8-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Ngewed Inbox</div>
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12,24 C12,13 17,7 24,7 C31,7 36,13 36,24 Z" fill="#FFD54F"/><path d="M12,20 L36,20 L36,24 L12,24 Z" fill="#D32F2F"/><path d="M4,28 C4,24 12,22 24,22 C36,22 44,24 44,28 C44,32 36,34 24,34 C12,34 4,32 4,28 Z" fill="#FFD54F"/><path d="M4,28 C4,32 12,34 24,34 C36,34 44,32 44,28 C44,30 36,35 24,35 C12,35 4,30 4,28 Z" fill="#E6A817"/></svg>Ngewed Inbox</div>
     <h1 id="loginTitle">Masuk ke inbox</h1>
     <p class="muted">Semua email ke alamat <span class="mail-domain">@domain kamu</span> terkumpul di sini.</p>
     <label for="password">Password inbox</label>
@@ -244,7 +220,7 @@ pre.body { margin: 16px 0 0; max-width: 72ch; white-space: pre-wrap; overflow-wr
 <div id="setupView" class="gate hidden">
   <button type="button" class="btn icon theme-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   <section class="gate-card" aria-labelledby="setupTitle">
-    <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b6462a"/><path d="M8 11h16v11H8zM8 11l8 6.5 8-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Ngewed Inbox</div>
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12,24 C12,13 17,7 24,7 C31,7 36,13 36,24 Z" fill="#FFD54F"/><path d="M12,20 L36,20 L36,24 L12,24 Z" fill="#D32F2F"/><path d="M4,28 C4,24 12,22 24,22 C36,22 44,24 44,28 C44,32 36,34 24,34 C12,34 4,32 4,28 Z" fill="#FFD54F"/><path d="M4,28 C4,32 12,34 24,34 C36,34 44,32 44,28 C44,30 36,35 24,35 C12,35 4,30 4,28 Z" fill="#E6A817"/></svg>Ngewed Inbox</div>
     <h1 id="setupTitle">Inbox belum siap</h1>
     <p class="muted">Worker ini belum punya password. Set dulu, baru inbox bisa dibuka.</p>
     <ol class="steps">
@@ -257,7 +233,7 @@ pre.body { margin: 16px 0 0; max-width: 72ch; white-space: pre-wrap; overflow-wr
 
 <div id="inboxView" class="shell hidden">
   <header class="top">
-    <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b6462a"/><path d="M8 11h16v11H8zM8 11l8 6.5 8-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>Ngewed Inbox</span></div>
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12,24 C12,13 17,7 24,7 C31,7 36,13 36,24 Z" fill="#FFD54F"/><path d="M12,20 L36,20 L36,24 L12,24 Z" fill="#D32F2F"/><path d="M4,28 C4,24 12,22 24,22 C36,22 44,24 44,28 C44,32 36,34 24,34 C12,34 4,32 4,28 Z" fill="#FFD54F"/><path d="M4,28 C4,32 12,34 24,34 C36,34 44,32 44,28 C44,30 36,35 24,35 C12,35 4,30 4,28 Z" fill="#E6A817"/></svg><span>Ngewed Inbox</span></div>
     <span class="addr" id="mainAddr" title="Alamat utama"></span>
     <span class="spacer"></span>
     <span id="unreadBadge" class="count"></span>
@@ -595,114 +571,13 @@ function openSettings() {
   document.getElementById("main").classList.add("reading");
   box.innerHTML = '<div class="read-bar"><button type="button" id="closeBtn" class="btn ghost back">' + BACK_ICON + "Kembali</button></div>"
     + '<article class="read settings"><h2 id="readTitle" tabindex="-1">Pengaturan</h2>'
-    + '<section class="addr-zone" aria-labelledby="addrTitle"><h3 id="addrTitle">Alamat penerima</h3>'
-    + '<p class="muted">Alamat utama selalu diterima. Variasi +apa-saja ikut diterima, misalnya nama+netflix@ untuk nama@.</p>'
-    + '<label class="toggle"><input type="checkbox" id="onlyToggle"> Tolak email ke alamat yang tidak terdaftar</label>'
-    + '<p class="field-hint" id="onlyHint"></p>'
-    + '<form id="addrForm" class="addr-add" novalidate><label for="addrLocal" class="sr">Alamat baru</label>'
-    + '<div class="addr-input"><input id="addrLocal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nama-alamat" maxlength="64"><span class="suffix" id="addrSuffix"></span></div>'
-    + '<button type="button" id="addrRandom" class="btn" title="Isi dengan nama acak">Acak</button>'
-    + '<button type="submit" class="btn primary">Tambah</button></form>'
-    + '<p id="addrMsg" class="hidden" role="status" aria-live="polite"></p>'
-    + '<ul id="addrList" class="addr-list" aria-label="Alamat terdaftar"><li class="muted">Memuat...</li></ul>'
-    + '<div id="unlistedBox"></div></section>'
-    + '<section class="danger-zone" aria-labelledby="allTitle"><h3 id="allTitle">Keluar dari semua perangkat</h3>'
-    + '<p class="muted">Termasuk perangkat ini. Pakai kalau kamu lupa keluar di HP atau komputer lain.</p>'
-    + '<button type="button" id="logoutAllBtn" class="btn danger">Keluar dari semua perangkat</button></section></article>';
-  setupAllowlist();
-  var allBtn = document.getElementById("logoutAllBtn"), allTimer = null;
-  allBtn.addEventListener("click", function () {
-    if (!allTimer) {
-      allBtn.textContent = "Klik lagi untuk keluar dari semua"; allBtn.classList.add("armed");
-      allTimer = setTimeout(function () { allTimer = null; allBtn.textContent = "Keluar dari semua perangkat"; allBtn.classList.remove("armed"); }, 4000);
-      return;
-    }
-    clearTimeout(allTimer);
-    allBtn.disabled = true;
-    api("/api/logout-all", { method: "POST", body: {} }).then(showLogin).catch(function (e) {
-      allTimer = null; allBtn.disabled = false; allBtn.classList.remove("armed"); allBtn.textContent = "Gagal, coba lagi";
-    });
+    + '<button type="button" id="logoutSettingsBtn" class="btn">Keluar</button></article>';
+  document.getElementById("logoutSettingsBtn").addEventListener("click", function () {
+    api("/api/logout", { method: "POST", body: {} }).then(showLogin).catch(showLogin);
   });
   document.getElementById("closeBtn").addEventListener("click", closeReader);
   if (isNarrow()) window.scrollTo(0, 0);
   document.getElementById("readTitle").focus();
-}
-
-// 10 chars, starts with a letter; skips look-alikes (l, o, 0, 1) so the address is easy to read back.
-function randomLocal() {
-  var letters = "abcdefghijkmnpqrstuvwxyz", chars = letters + "23456789";
-  var r = crypto.getRandomValues(new Uint8Array(10));
-  var s = letters[r[0] % letters.length];
-  for (var i = 1; i < 10; i++) s += chars[r[i] % chars.length];
-  return s;
-}
-function setupAllowlist() {
-  var list = document.getElementById("addrList");
-  var unlisted = document.getElementById("unlistedBox");
-  var toggle = document.getElementById("onlyToggle");
-  var hint = document.getElementById("onlyHint");
-  var msg = document.getElementById("addrMsg");
-  var input = document.getElementById("addrLocal");
-  function say(text, isError) {
-    msg.textContent = text;
-    msg.className = isError ? "error" : "ok";
-  }
-  function render(j) {
-    toggle.checked = j.only;
-    hint.textContent = j.only
-      ? "Aktif: email ke alamat lain ditolak dan tidak disimpan."
-      : "Mati: semua alamat @" + j.domain + " diterima, termasuk alamat acak dari spammer.";
-    document.getElementById("addrSuffix").textContent = "@" + j.domain;
-    var html = '<li><span class="addr">' + esc(j.main) + '</span><span class="tag">alamat utama</span></li>';
-    j.addresses.forEach(function (a) {
-      html += '<li><span class="addr">' + esc(a.addr) + '</span><button type="button" class="btn small danger" data-del="' + esc(a.addr) + '" aria-label="Hapus ' + esc(a.addr) + '">Hapus</button></li>';
-    });
-    list.innerHTML = html;
-    if (j.unlisted.length) {
-      var u = '<h4>Pernah menerima email, belum terdaftar</h4><ul class="addr-list" aria-label="Alamat belum terdaftar">';
-      j.unlisted.forEach(function (a) {
-        var local = a.addr.split("@")[0].split("+")[0];
-        u += '<li><span class="addr">' + esc(a.addr) + '</span><span class="count">' + a.count + ' email</span>'
-          + '<button type="button" class="btn small" data-allow="' + esc(local) + '" aria-label="Izinkan ' + esc(a.addr) + '">Izinkan</button></li>';
-      });
-      unlisted.innerHTML = u + "</ul>";
-    } else { unlisted.innerHTML = ""; }
-  }
-  function add(local, done) {
-    api("/api/allowlist", { method: "POST", body: { local: local } }).then(function (j) {
-      render(j); say("Ditambahkan: " + local + "@" + j.domain, false); if (done) done();
-    }).catch(function (e) { say(e.message, true); });
-  }
-  api("/api/allowlist").then(render).catch(function (e) { say("Gagal memuat alamat: " + e.message, true); });
-  toggle.addEventListener("change", function () {
-    var want = toggle.checked;
-    toggle.disabled = true;
-    api("/api/allowlist/mode", { method: "POST", body: { only: want } }).then(function (j) {
-      render(j); say(want ? "Email ke alamat tak terdaftar sekarang ditolak." : "Semua alamat diterima lagi.", false);
-    }).catch(function (e) { toggle.checked = !want; say(e.message, true); }).then(function () { toggle.disabled = false; });
-  });
-  document.getElementById("addrRandom").addEventListener("click", function () {
-    input.value = randomLocal();
-    input.focus();
-  });
-  document.getElementById("addrForm").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var v = input.value.trim();
-    if (!v) { say("Tulis nama alamatnya dulu.", true); input.focus(); return; }
-    add(v, function () { input.value = ""; input.focus(); });
-  });
-  // The section is rebuilt on every open, so this listener never stacks up.
-  document.querySelector(".addr-zone").addEventListener("click", function (ev) {
-    var del = ev.target.closest("[data-del]"), allow = ev.target.closest("[data-allow]");
-    if (allow) { allow.disabled = true; add(allow.getAttribute("data-allow")); }
-    if (del) {
-      del.disabled = true;
-      var addr = del.getAttribute("data-del");
-      api("/api/allowlist/" + encodeURIComponent(addr), { method: "DELETE" }).then(function (j) {
-        render(j); say("Dihapus: " + addr, false);
-      }).catch(function (e) { del.disabled = false; say(e.message, true); });
-    }
-  });
 }
 
 document.getElementById("loginForm").addEventListener("submit", function (ev) {
@@ -6456,11 +6331,6 @@ async function verifySessionToken(env, token) {
   const expected = await hmacHex(s.session_key, `gebang-inbox:v2:${version}:${expiry}`);
   return constantTimeEqual(sig, expected);
 }
-async function bumpSessionVersion(env) {
-  await env.DB.prepare(
-    "INSERT INTO settings (key, value) VALUES ('session_version', '2') ON CONFLICT(key) DO UPDATE SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT)"
-  ).run();
-}
 function getSessionToken(request) {
   const cookie = request.headers.get("Cookie") || "";
   for (const part of cookie.split(";")) {
@@ -6773,10 +6643,6 @@ var index_default = {
     if (!path.startsWith("/api/")) return errorJson("Tidak ditemukan.", 404);
     const blocked = await authenticate(request, env);
     if (blocked) return blocked;
-    if (request.method === "POST" && path === "/api/logout-all") {
-      await bumpSessionVersion(env);
-      return json({ ok: true }, 200, { "Set-Cookie": clearSessionCookieHeader() });
-    }
     if (request.method === "GET" && path === "/api/poll") {
       // Cheap change check for auto-refresh: reads ~1 + unread rows via covering indexes.
       const [latest, unread] = await env.DB.batch([
